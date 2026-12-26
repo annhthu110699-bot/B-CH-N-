@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+FF<!DOCTYPE html>
 <html lang="vi"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1279,5 +1279,18 @@ if (ctrl) {
   };
   document.querySelector(".controls-left")?.appendChild(compressBtn);
 })();
+</script>
+<script>
+window.addEventListener("load", function() {
+  try {
+    const raw = document.getElementById("saved-imgs-json")?.textContent?.trim();
+    if (raw && typeof activeDrugs !== "undefined") {
+      const map = JSON.parse(raw);
+      activeDrugs.forEach(d => { if (map[d.id]) d.customImg = map[d.id]; });
+      if (typeof renderDrugList === "function") renderDrugList();
+      if (typeof drawWheel === "function") drawWheel();
+    }
+  } catch(e) {}
+});
 </script>
 </body></html>
