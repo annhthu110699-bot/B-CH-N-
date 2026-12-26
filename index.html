@@ -1293,4 +1293,12 @@ window.addEventListener("load", function() {
   } catch(e) {}
 });
 </script>
+<script>
+const hideBtns = () => document.querySelectorAll(".controls-left button").forEach(b => {
+  if (b.textContent.includes("Xuất file") || b.textContent.includes("Nén")) b.style.display = "none";
+});
+hideBtns();
+window.addEventListener("load", hideBtns);
+</script>
+
 </body></html>
